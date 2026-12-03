@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+  body { font-family: Arial, sans-serif; background: white; margin: 40px; }
+</style>
+</head>
+<body>
+<svg width="1080" height="400" viewBox="0 0 1080 400" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="black"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="540" y="28" text-anchor="middle" font-size="14" font-weight="bold" font-family="Arial">Block Diagram – sEMG Muscle Contraction Intensity Acquisition System</text>
+
+  <!-- Section labels -->
+  <text x="370" y="55" text-anchor="middle" font-size="11" font-family="Arial">Circuit Block</text>
+  <text x="810" y="55" text-anchor="middle" font-size="11" font-family="Arial">Microcontroller Block</text>
+  <text x="1010" y="55" text-anchor="middle" font-size="11" font-family="Arial">LabVIEW Block</text>
+
+  <!-- Section underlines -->
+  <line x1="90" y1="57" x2="650" y2="57" stroke="black" stroke-width="1"/>
+  <line x1="720" y1="57" x2="900" y2="57" stroke="black" stroke-width="1"/>
+  <line x1="920" y1="57" x2="1070" y2="57" stroke="black" stroke-width="1"/>
+
+  <!-- Block 1: Electrodes -->
+  <rect x="30" y="100" width="110" height="70" fill="white" stroke="black" stroke-width="1.5"/>
+  <text x="85" y="128" text-anchor="middle" font-size="11" font-family="Arial">Surface</text>
+  <text x="85" y="143" text-anchor="middle" font-size="11" font-family="Arial">Electrodes</text>
+  <text x="85" y="158" text-anchor="middle" font-size="10" font-family="Arial">(Forearm)</text>
+
+  <line x1="140" y1="135" x2="165" y2="135" stroke="black" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Block 2: AD620 -->
+  <rect x="166" y="100" width="110" height="70" fill="white" stroke="black" stroke-width="1.5"/>
+  <text x="221" y="128" text-anchor="middle" font-size="11" font-family="Arial">AD620</text>
+  <text x="221" y="143" text-anchor="middle" font-size="11" font-family="Arial">Instr. Amp</text>
+  <text x="221" y="158" text-anchor="middle" font-size="10" font-family="Arial">G ≈ 500 V/V</text>
+
+  <!-- REF line -->
+  <line x1="221" y1="170" x2="221" y2="195" stroke="black" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="221" y="208" text-anchor="middle" font-size="9" font-family="Arial">REF = GND</text>
+
+  <line x1="276" y1="135" x2="301" y2="135" stroke="black" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Block 3: HPF -->
+  <rect x="302" y="100" width="110" height="70" fill="white" stroke="black" stroke-width="1.5"/>
+  <text x="357" y="128" text-anchor="middle" font-size="11" font-family="Arial">High-Pass</text>
+  <text x="357" y="143" text-anchor="middle" font-size="11" font-family="Arial">Filter</text>
+  <text x="357" y="158" text-anchor="middle" font-size="10" font-family="Arial">fc = 20 Hz</text>
+
+  <line x1="412" y1="135" x2="437" y2="135" stroke="black" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Block 4: LPF -->
+  <rect x="438" y="100" width="110" height="70" fill="white" stroke="black" stroke-width="1.5"/>
+  <text x="493" y="128" text-anchor="middle" font-size="11" font-family="Arial">Low-Pass</text>
+  <text x="493" y="143" text-anchor="middle" font-size="11" font-family="Arial">Filter</text>
+  <text x="493" y="158" text-anchor="middle" font-size="10" font-family="Arial">fc = 500 Hz</text>
+
+  <line x1="548" y1="135" x2="573" y2="135" stroke="black" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Block 5: Rectifier + Envelope -->
+  <rect x="574" y="95" width="120" height="80" fill="white" stroke="black" stroke-width="1.5"/>
+  <text x="634" y="122" text-anchor="middle" font-size="11" font-family="Arial">Precision</text>
+  <text x="634" y="137" text-anchor="middle" font-size="11" font-family="Arial">Rectifier +</text>
+  <text x="634" y="152" text-anchor="middle" font-size="11" font-family="Arial">Envelope Det.</text>
+  <text x="634" y="167" text-anchor="middle" font-size="10" font-family="Arial">τ = 50 ms</text>
+
+  <line x1="694" y1="135" x2="724" y2="135" stroke="black" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Block 6: PIC32 -->
+  <rect x="725" y="85" width="150" height="110" fill="white" stroke="black" stroke-width="1.5"/>
+  <text x="800" y="115" text-anchor="middle" font-size="12" font-weight="bold" font-family="Arial">PIC32</text>
+  <text x="800" y="131" text-anchor="middle" font-size="11" font-family="Arial">Microcontroller</text>
+  <text x="800" y="149" text-anchor="middle" font-size="10" font-family="Arial">10-bit ADC</text>
+  <text x="800" y="164" text-anchor="middle" font-size="10" font-family="Arial">Threshold Compare</text>
+  <text x="800" y="179" text-anchor="middle" font-size="10" font-family="Arial">GPIO + UART</text>
+
+  <!-- Arrow PIC32 down to LED -->
+  <line x1="800" y1="195" x2="800" y2="255" stroke="black" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="815" y="228" font-size="10" font-family="Arial">GPIO</text>
+
+  <!-- Block 7: LED Bar -->
+  <rect x="725" y="256" width="150" height="70" fill="white" stroke="black" stroke-width="1.5"/>
+  <text x="800" y="283" text-anchor="middle" font-size="12" font-family="Arial">5-LED Bar Graph</text>
+  <text x="800" y="300" text-anchor="middle" font-size="10" font-family="Arial">Contraction Intensity</text>
+  <text x="800" y="316" text-anchor="middle" font-size="10" font-family="Arial">Display</text>
+
+  <!-- Arrow PIC32 right to LabVIEW -->
+  <line x1="875" y1="135" x2="915" y2="135" stroke="black" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="895" y="126" text-anchor="middle" font-size="10" font-family="Arial">UART</text>
+
+  <!-- Block 8: LabVIEW -->
+  <rect x="916" y="95" width="140" height="95" fill="white" stroke="black" stroke-width="1.5"/>
+  <text x="986" y="123" text-anchor="middle" font-size="12" font-weight="bold" font-family="Arial">LabVIEW</text>
+  <text x="986" y="140" text-anchor="middle" font-size="11" font-family="Arial">Serial (VISA)</text>
+  <text x="986" y="157" text-anchor="middle" font-size="10" font-family="Arial">Time-domain display</text>
+  <text x="986" y="172" text-anchor="middle" font-size="10" font-family="Arial">FFT + RMS analysis</text>
+
+</svg>
+</body>
+</html>
